@@ -17,7 +17,7 @@ data "aws_iam_policy_document" "terraform_assume_role" {
     condition {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = local.github.oidc.trusted_repos
+      values   = local.github.oidc.terraform_trusted_repos
     }
   }
 }
