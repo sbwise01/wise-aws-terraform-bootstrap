@@ -9,6 +9,7 @@ locals {
       ]
       dockerhub_trusted_repos = [
         "repo:sbwise01/wise-home-index:*",
+        "repo:sbwise01/pms-docker:*",
       ]
     }
   }
