@@ -6,6 +6,7 @@ locals {
       trusted_repos = [
         "repo:sbwise01/wise-aws-terraform-bootstrap:*",
         "repo:sbwise01/wise-k8s:*",
+        "repo:sbwise01/wise-home-index:*",
       ]
     }
   }
