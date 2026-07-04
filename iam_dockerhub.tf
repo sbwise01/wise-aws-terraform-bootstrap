@@ -22,7 +22,7 @@ data "aws_iam_policy_document" "dockerhub_assume_role" {
   }
 }
 
-resource "aws_iam_role" "dockerub" {
+resource "aws_iam_role" "dockerhub" {
   name               = "dockerhub-role"
   assume_role_policy = data.aws_iam_policy_document.dockerhub_assume_role.json
 }
