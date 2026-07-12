@@ -8,6 +8,7 @@ locals {
         "repo:sbwise01/wise-k8s:*",
       ]
       dockerhub_trusted_repos = [
+        "repo:sbwise01/a-cruet:*",
         "repo:sbwise01/wise-home-index:*",
         "repo:sbwise01/pms-docker:*",
         "repo:sbwise01/route53-ddns:*",
