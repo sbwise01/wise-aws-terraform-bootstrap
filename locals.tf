@@ -12,6 +12,7 @@ locals {
         "repo:sbwise01/wise-home-index:*",
         "repo:sbwise01/pms-docker:*",
         "repo:sbwise01/route53-ddns:*",
+        "repo:sbwise01/dockerhub-image-retention:*",
       ]
     }
   }
