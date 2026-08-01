@@ -17,7 +17,7 @@ data "aws_iam_policy_document" "dockerhub_assume_role" {
     condition {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = local.github.oidc.dockerhub_trusted_repos
+      values   = local.dockerhub_trusted_repos
     }
   }
 }
