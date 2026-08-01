@@ -11,11 +11,26 @@ DNS delegation, and secret encryption.
 | Resource | Terraform | Purpose |
 | --- | --- | --- |
 | S3 bucket (versioned) | `aws_s3_bucket.state` | Stores Terraform remote state |
-| IAM role | `aws_iam_role.terraform` | Assumed by GitHub Actions (via OIDC) for Terraform runs |
+| IAM role | `aws_iam_role.terraform` | Assumed by GitHub Actions (via OIDC) for Terraform runs; scoped inline policy (not AdministratorAccess) |
 | GitHub OIDC provider | `aws_iam_openid_connect_provider.github` | Trust anchor that lets workflows assume the IAM role |
 | Route53 delegation set | `aws_route53_delegation_set.main` | Locks down a stable set of nameservers |
 | KMS key (`alias/sops`) | `aws_kms_key.sops` | Encrypts/decrypts secrets via SOPS |
 | SSM parameter | `aws_ssm_parameter.infracost_api_token` | Stores the [Infracost API](https://www.infracost.io/docs/infracost_cloud/api/) token |
+
+## Terraform role scope
+
+`terraform-role` uses an inline **`terraform-scoped`** policy (see `iam_terraform.tf`), not `AdministratorAccess`. It is limited to:
+
+- S3 state bucket `brad-tf-state`
+- IAM roles listed in `local.terraform_managed_roles` (bootstrap + wise-k8s IRSA roles)
+- GitHub + homelab OIDC providers
+- Route53 delegation set and `home.bradandmarsha.com` hosted zone
+- KMS key `alias/sops`
+- SSM parameters under `/infracost/` and `/dockerhub/`
+
+When adding a new IRSA role in `wise-k8s/iac/terraform`, add the role name to `terraform_managed_roles` in `locals.tf`.
+
+Break-glass: IAM user `brad` retains full access via the KMS key policy and can fix a mis-scoped terraform apply.
 
 ## CI/CD
 
