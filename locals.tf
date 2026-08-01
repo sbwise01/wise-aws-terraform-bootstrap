@@ -16,10 +16,10 @@ locals {
         route53-ddns              = "1274760142"
         dockerhub-image-retention = "1307147212"
       }
-      dockerhub_trusted_repos = [
-        for name, id in local.github.oidc.dockerhub_trusted_repo_ids :
-        "repo:sbwise01@${local.github.oidc.owner_id}/${name}@${id}:*"
-      ]
     }
   }
+  dockerhub_trusted_repos = [
+    for name, id in local.github.oidc.dockerhub_trusted_repo_ids :
+    "repo:sbwise01@${local.github.oidc.owner_id}/${name}@${id}:*"
+  ]
 }
