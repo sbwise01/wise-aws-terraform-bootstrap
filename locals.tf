@@ -34,6 +34,7 @@ locals {
         pms-docker                = "1289142801"
         route53-ddns              = "1274760142"
         dockerhub-image-retention = "1307147212"
+        github-runners            = "1475960539"
       }
     }
   }
