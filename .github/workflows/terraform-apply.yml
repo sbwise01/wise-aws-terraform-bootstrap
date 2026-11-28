@@ -22,7 +22,7 @@ concurrency:
 jobs:
   apply:
     name: Apply
-    runs-on: ubuntu-latest
+    runs-on: arc-tf-wise-aws-terraform-bootstrap
     steps:
       - name: Checkout
         uses: actions/checkout@v4
