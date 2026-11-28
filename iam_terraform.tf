@@ -44,6 +44,7 @@ data "aws_iam_policy_document" "terraform" {
       "s3:GetPublicAccessBlock",
       "s3:GetBucketOwnershipControls",
       "s3:GetBucketTagging",
+      "s3:GetBucketPolicy",
       "s3:PutBucketVersioning",
       "s3:PutEncryptionConfiguration",
       "s3:PutPublicAccessBlock",
@@ -211,12 +212,19 @@ data "aws_iam_policy_document" "terraform" {
       "kms:CreateAlias",
       "kms:UpdateAlias",
       "kms:DeleteAlias",
-      "kms:ListAliases",
     ]
     resources = [
       aws_kms_key.sops.arn,
       "arn:aws:kms:${local.region}:${data.aws_caller_identity.current.account_id}:alias/sops",
     ]
+  }
+
+  # ListAliases does not support resource-level IAM; Terraform refresh always calls it on *.
+  statement {
+    sid       = "KMSListAliases"
+    effect    = "Allow"
+    actions   = ["kms:ListAliases"]
+    resources = ["*"]
   }
 
   statement {
@@ -227,7 +235,6 @@ data "aws_iam_policy_document" "terraform" {
       "ssm:DeleteParameter",
       "ssm:GetParameter",
       "ssm:GetParameters",
-      "ssm:DescribeParameters",
       "ssm:AddTagsToResource",
       "ssm:RemoveTagsFromResource",
       "ssm:ListTagsForResource",
@@ -236,6 +243,14 @@ data "aws_iam_policy_document" "terraform" {
       for name in local.terraform_ssm_parameter_names :
       "arn:aws:ssm:${local.region}:${data.aws_caller_identity.current.account_id}:parameter${name}"
     ]
+  }
+
+  # DescribeParameters does not support resource-level IAM; Terraform refresh always calls it on *.
+  statement {
+    sid       = "SSMDescribeParameters"
+    effect    = "Allow"
+    actions   = ["ssm:DescribeParameters"]
+    resources = ["*"]
   }
 }
 

@@ -21,12 +21,12 @@ DNS delegation, and secret encryption.
 
 `terraform-role` uses an inline **`terraform-scoped`** policy (see `iam_terraform.tf`), not `AdministratorAccess`. It is limited to:
 
-- S3 state bucket `brad-tf-state`
+- S3 state bucket `brad-tf-state` (including `s3:GetBucketPolicy`)
 - IAM roles listed in `local.terraform_managed_roles` (bootstrap + wise-k8s IRSA roles)
 - GitHub + homelab OIDC providers
 - Route53 delegation set and `home.bradandmarsha.com` hosted zone
-- KMS key `alias/sops`
-- SSM parameters under `/infracost/` and `/dockerhub/`
+- KMS key `alias/sops`, plus account-level `kms:ListAliases` (required by the ListAliases API)
+- SSM parameters under `/infracost/` and `/dockerhub/`, plus account-level `ssm:DescribeParameters` (required by the DescribeParameters API)
 
 When adding a new IRSA role in `wise-k8s/iac/terraform`, add the role name to `terraform_managed_roles` in `locals.tf`.
 
