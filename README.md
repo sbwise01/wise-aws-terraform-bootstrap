@@ -21,7 +21,7 @@ DNS delegation, and secret encryption.
 
 `terraform-role` uses an inline **`terraform-scoped`** policy (see `iam_terraform.tf`), not `AdministratorAccess`. It is limited to:
 
-- S3 state bucket `brad-tf-state` (including `s3:GetBucketPolicy`)
+- S3 state bucket `brad-tf-state` (bucket metadata reads Terraform uses on `aws_s3_bucket` refresh, plus the Put* APIs for versioning/encryption/public access/ownership/tags)
 - IAM roles listed in `local.terraform_managed_roles` (bootstrap + wise-k8s IRSA roles)
 - GitHub + homelab OIDC providers
 - Route53 delegation set and `home.bradandmarsha.com` hosted zone
