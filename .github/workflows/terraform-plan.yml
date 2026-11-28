@@ -39,6 +39,7 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
         with:
+          terraform_version: 1.15.6
           terraform_wrapper: false
 
       - name: Terraform Format
@@ -80,10 +81,14 @@ jobs:
             echo ""
             echo '```terraform'
             # GitHub comments cap at 65536 chars; keep headroom for the wrapper.
-            head -c 60000 plan.txt
-            if [ "$(wc -c < plan.txt)" -gt 60000 ]; then
-              echo ""
-              echo "... output truncated, see the workflow logs for the full plan ..."
+            if [ -f plan.txt ]; then
+              head -c 60000 plan.txt
+              if [ "$(wc -c < plan.txt)" -gt 60000 ]; then
+                echo ""
+                echo "... output truncated, see the workflow logs for the full plan ..."
+              fi
+            else
+              echo "(no plan.txt — init did not reach plan)"
             fi
             echo '```'
             echo ""
