@@ -45,6 +45,7 @@ data "aws_iam_policy_document" "terraform" {
       "s3:GetBucketOwnershipControls",
       "s3:GetBucketTagging",
       "s3:GetBucketPolicy",
+      "s3:GetBucketAcl",
       "s3:PutBucketVersioning",
       "s3:PutEncryptionConfiguration",
       "s3:PutPublicAccessBlock",
