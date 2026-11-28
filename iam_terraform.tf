@@ -41,7 +41,7 @@ data "aws_iam_policy_document" "terraform" {
       "s3:ListBucketVersions",
       "s3:GetBucketVersioning",
       "s3:GetEncryptionConfiguration",
-      "s3:GetPublicAccessBlock",
+      "s3:GetBucketPublicAccessBlock",
       "s3:GetBucketOwnershipControls",
       "s3:GetBucketTagging",
       "s3:GetBucketPolicy",
@@ -57,7 +57,7 @@ data "aws_iam_policy_document" "terraform" {
       "s3:GetBucketNotification",
       "s3:PutBucketVersioning",
       "s3:PutEncryptionConfiguration",
-      "s3:PutPublicAccessBlock",
+      "s3:PutBucketPublicAccessBlock",
       "s3:PutBucketOwnershipControls",
       "s3:PutBucketTagging",
     ]
