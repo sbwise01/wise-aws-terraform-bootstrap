@@ -1,5 +1,4 @@
 # No functional change; retrigger PR CI on the cluster ARC runner.
-# Apply PR-comment step uses curl/python3 (image has no GitHub CLI).
 terraform {
   required_version = "~> 1.15"
 
